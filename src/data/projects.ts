@@ -125,13 +125,13 @@ export const projects: Project[] = [
     category: "Workflows",
     tagline: "Event replay and recovery engine",
     description:
-      "Ingests workflow events over HTTP, processes them through Redis Streams with Go workers, retries and dead-letters failures, and reports when the system has drained.",
+      "Ingests workflow events singly or in batches, processes them through Redis Streams with Go workers, retries and dead-letters failures, and reports when the system has drained.",
     metrics: [
-      { label: "Events completed", value: "1,000 / 1,000" },
-      { label: "End-to-end rate", value: "208 events/s" },
-      { label: "Dead letters", value: "0" },
+      { label: "Events per chaos run", value: "100,000" },
+      { label: "Rate, one worker killed", value: "3,900+ events/s" },
+      { label: "Lost or processed twice", value: "0" },
     ],
-    note: "Recorded local run. Worker processing is simulated.",
+    note: "Three local runs on one Apple M3 with simulated processing and a 15-second timeout for retaking a dead worker's events.",
     technologies: ["Go", "Python", "FastAPI", "Redis Streams", "PostgreSQL"],
     github: repo("converge"),
     featured: false,
@@ -161,11 +161,11 @@ export const projects: Project[] = [
     description:
       "Infers the shape of JSON payloads, versions it per route, classifies each change as safe or breaking, and notifies subscribers by webhook with dead-letter replay.",
     metrics: [
-      { label: "Requests", value: "5,000" },
-      { label: "Concurrency", value: "200" },
+      { label: "Requests per run", value: "32,000" },
+      { label: "Virtual users", value: "200" },
       { label: "Failed requests", value: "0" },
     ],
-    note: "Historical local load test against an earlier revision.",
+    note: "Three local runs on one Apple M3: 395–679 requests per second, p95 0.74–1.43 s.",
     technologies: ["Python", "FastAPI", "PostgreSQL", "MongoDB", "Angular"],
     github: repo("driftgate"),
     featured: false,
