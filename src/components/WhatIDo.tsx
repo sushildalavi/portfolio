@@ -89,6 +89,7 @@ const WhatIDo = () => {
               </p>
               <span className="what-label">Skillset & tools</span>
               <div className="what-content-flex">
+                <div className="what-tags">C++</div>
                 <div className="what-tags">Go</div>
                 <div className="what-tags">Java</div>
                 <div className="what-tags">Kotlin</div>
@@ -124,7 +125,7 @@ const WhatIDo = () => {
               <h3>AI &amp; DATA</h3>
               <span className="what-sub">Pipelines and AI infrastructure</span>
               <p>
-                Validated datasets from noisy multilingual input, with schema checks, model fallback and hybrid retrieval.
+                Validated datasets from noisy multilingual input, with schema checks, model fallback and cited retrieval.
               </p>
               <span className="what-label">Skillset & tools</span>
               <div className="what-content-flex">
