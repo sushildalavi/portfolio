@@ -14,6 +14,7 @@ import { loadEnvironment } from "./utils/environment";
 
 const textureLoader = new THREE.TextureLoader();
 const imageUrls = [
+  "/images/cpp.webp",
   "/images/python.webp",
   "/images/go.webp",
   "/images/java.webp",
