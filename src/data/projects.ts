@@ -1,266 +1,149 @@
+/**
+ * Names, descriptions and figures come from each repository's README and
+ * recorded benchmark files. Keep the `note` with its numbers: it says how
+ * they were measured.
+ */
 export interface Project {
-  id: string
-  title: string
-  tagline: string
-  description: string
-  technologies: string[]
-  categories: string[]
-  highlights: string[]
-  metrics: { label: string; value: string }[]
-  links: {
-    github?: string
-    live?: string
-    paper?: string
-  }
-  featured: boolean
-  order: number
+  id: string;
+  title: string;
+  category: string;
+  tagline: string;
+  description: string;
+  metrics: { label: string; value: string }[];
+  note?: string;
+  technologies: string[];
+  github: string;
+  featured: boolean;
 }
 
+const repo = (name: string) => `https://github.com/sushildalavi/${name}`;
+
+/** Listed in the order they appear on the page. */
 export const projects: Project[] = [
-  {
-    id: "querylens",
-    title: "QueryLens",
-    tagline: "PostgreSQL Query Performance Monitor",
-    description:
-      "Production-style observability pipeline for PostgreSQL query behavior with C++ telemetry collection, Kafka/Redpanda transport, FastAPI ingestion, deterministic regression detection, and dashboard triage workflows.",
-    technologies: [
-      "C++",
-      "Python",
-      "FastAPI",
-      "PostgreSQL",
-      "pg_stat_statements",
-      "Kafka/Redpanda",
-      "Prometheus",
-      "Grafana",
-      "React",
-    ],
-    categories: ["Observability", "Databases", "Performance"],
-    highlights: [
-      "Captured PostgreSQL query telemetry with a low-overhead C++ collector and normalized SQL fingerprinting.",
-      "Hardened ingestion with idempotent event IDs, retry/backoff, and DLQ persistence.",
-      "Detected deterministic query regressions across latency spikes, scan fallbacks, temp spills, and vector-search issues.",
-      "Streamed telemetry through Kafka/Redpanda into FastAPI and PostgreSQL with Prometheus/Grafana operational visibility.",
-    ],
-    metrics: [
-      { label: "Event Volume", value: "100K events" },
-      { label: "Throughput", value: "8,938 events/sec" },
-      { label: "Reliability", value: "0 DLQ/persistence failures" },
-    ],
-    links: {
-      github:
-        "https://github.com/sushildalavi/plantrace",
-    },
-    featured: true,
-    order: 1,
-  },
-  {
-    id: "replayforge",
-    title: "ReplayForge",
-    tagline: "Async Workflow Replay & Failure Debugging Platform",
-    description:
-      "Crash-tolerant workflow replay platform with a FastAPI control plane, Go worker execution path, Redis Streams transport, PostgreSQL persistence, and replay-safe recovery automation.",
-    technologies: [
-      "Go",
-      "Python",
-      "FastAPI",
-      "Redis Streams",
-      "PostgreSQL",
-      "SQLAlchemy",
-      "Docker Compose",
-      "React",
-    ],
-    categories: ["Distributed Systems", "Workflows", "Reliability"],
-    highlights: [
-      "Built FastAPI operational APIs for workflow visibility, replay controls, and failure debugging.",
-      "Implemented idempotency-keyed completion paths with retry/backoff and durable PostgreSQL writes.",
-      "Recovered orphaned pending entries using XAUTOCLAIM and replay-safe Redis Streams reprocessing.",
-      "Integrated DLQ and replay tooling to isolate poison messages without stalling main flow throughput.",
-    ],
-    metrics: [
-      { label: "Transport", value: "Redis Streams" },
-      { label: "Recovery", value: "XAUTOCLAIM" },
-      { label: "Safety", value: "Replay-safe ingestion" },
-    ],
-    links: {
-      github:
-        "https://github.com/sushildalavi/converge",
-    },
-    featured: true,
-    order: 2,
-  },
-  {
-    id: "schemapilot",
-    title: "SchemaPilot",
-    tagline: "API Contract Drift Monitor",
-    description:
-      "Contract observability service that tracks API payload drift through FastAPI ingestion, deterministic schema fingerprints, endpoint-scoped uniqueness guards, and severity-aware classification.",
-    technologies: [
-      "Python",
-      "FastAPI",
-      "PostgreSQL",
-      "SQLAlchemy",
-      "Prometheus",
-      "Grafana",
-      "Kafka",
-      "React",
-      "TypeScript",
-    ],
-    categories: ["APIs", "Schema Governance", "Monitoring"],
-    highlights: [
-      "Tracked live traffic through a FastAPI /track ingestion path for runtime contract visibility.",
-      "Generated deterministic schema fingerprints and endpoint-scoped uniqueness keys for stable drift detection.",
-      "Used PostgreSQL advisory locks to coordinate concurrent updates safely across endpoint baselines.",
-      "Classified drift as SAFE, RISKY, or BREAKING and routed alerts via retry/backoff and DLQ flows.",
-    ],
-    metrics: [
-      { label: "Load", value: "5,000 requests" },
-      { label: "Concurrency", value: "200" },
-      { label: "Failures", value: "0" },
-    ],
-    links: {
-      github:
-        "https://github.com/sushildalavi/driftgate",
-    },
-    featured: true,
-    order: 3,
-  },
   {
     id: "nanoserve",
     title: "nanoserve",
-    tagline: "OpenAI-Compatible LLM Serving Engine",
+    category: "LLM serving",
+    tagline: "Small LLM serving engine for Apple Silicon",
     description:
-      "From-scratch local inference server on Apple Silicon with continuous batching, prefix KV reuse, quantization paths, streaming API compatibility, and integrated observability for throughput and latency profiling.",
-    technologies: [
-      "Python",
-      "FastAPI",
-      "PyTorch",
-      "Transformers",
-      "TorchAO",
-      "Uvicorn",
-      "Prometheus",
-      "Grafana",
-      "SSE",
-    ],
-    categories: ["LLM Systems", "Inference", "Performance"],
-    highlights: [
-      "Implements continuous batching scheduler and prefix-cache reuse for serving efficiency",
-      "Supports OpenAI-style chat completions with streaming and non-streaming paths",
-      "Includes INT8/INT4 quantization experiments and reproducible ablation benchmarking",
-      "Ships with Prometheus metrics and provisioned Grafana dashboard observability",
-    ],
+      "Its own scheduler and decode loop on PyTorch around TinyLlama, serving a subset of the OpenAI chat API, with prefix caching, quantization experiments and benchmarks against Hugging Face, llama.cpp and MLX.",
     metrics: [
-      { label: "API", value: "OpenAI-Compatible" },
-      { label: "Batching", value: "Continuous" },
-      { label: "Quantization", value: "INT8/INT4" },
+      { label: "Batched forward steps", value: "0% → 83%" },
+      { label: "Requests per second", value: "0.74 → 0.82" },
+      { label: "INT8 perplexity", value: "6.87, same as fp16" },
     ],
-    links: {
-      github: "https://github.com/sushildalavi/nanoserve",
-    },
-    featured: false,
-    order: 4,
+    note: "Single local runs from April 2026. Switching to synchronized admission produced the batching change.",
+    technologies: ["Python", "PyTorch", "FastAPI", "MLX", "Prometheus"],
+    github: repo("nanoserve"),
+    featured: true,
   },
   {
     id: "sourcery",
     title: "sourcery",
-    tagline: "Scholarly RAG with Citation Grounding",
+    category: "Retrieval",
+    tagline: "Cited answers over research papers",
     description:
-      "Scholarly retrieval-augmented generation app combining uploaded PDFs and live academic sources, with hybrid retrieval, evidence-linked generation, and calibrated claim-support confidence scoring.",
+      "Searches uploaded PDFs or sources such as arXiv and OpenAlex, answers with inline citations, and scores how well the cited passages support each claim.",
+    metrics: [
+      { label: "Labelled claim pairs", value: "530" },
+      { label: "Cross-validated AUC", value: "0.84–0.85" },
+      { label: "Cross-validated Brier", value: "0.163–0.164" },
+    ],
+    note: "Calibration study on a 15-paper corpus, with no separate held-out test set.",
     technologies: [
       "Python",
       "FastAPI",
       "PostgreSQL",
       "pgvector",
       "React",
-      "Vite",
-      "Ollama",
-      "OpenAI API",
+      "LangGraph",
     ],
-    categories: ["RAG", "Research", "Evaluation"],
-    highlights: [
-      "Hybrid dense+sparse retrieval over local documents and scholarly APIs",
-      "Evidence-constrained generation that cites supporting source chunks",
-      "Confidence calibration over claim-evidence pairs for support scoring",
-      "Offline-first runtime path with local model fallback support",
-    ],
+    github: repo("sourcery"),
+    featured: true,
+  },
+  {
+    id: "converge",
+    title: "Converge",
+    category: "Workflows",
+    tagline: "Event replay and recovery engine",
+    description:
+      "Ingests workflow events over HTTP, processes them through Redis Streams with Go workers, retries and dead-letters failures, and reports when the system has drained.",
     metrics: [
-      { label: "Tests", value: "198" },
-      { label: "Routes", value: "32 Typed" },
-      { label: "Retrieval", value: "Hybrid" },
+      { label: "Events completed", value: "1,000 / 1,000" },
+      { label: "End-to-end rate", value: "208 events/s" },
+      { label: "Dead letters", value: "0" },
     ],
-    links: {
-      github: "https://github.com/sushildalavi/sourcery",
-    },
+    note: "Recorded local run. Worker processing is simulated.",
+    technologies: ["Go", "Python", "FastAPI", "Redis Streams", "PostgreSQL"],
+    github: repo("converge"),
     featured: false,
-    order: 5,
+  },
+  {
+    id: "plantrace",
+    title: "plantrace",
+    category: "Databases",
+    tagline: "PostgreSQL query diagnostics",
+    description:
+      "Collects query statistics and execution plans, keeps their history, and flags regressions such as latency jumps or an index scan becoming a sequential scan. Includes a C++ collector and a web console.",
+    metrics: [
+      { label: "Regression classes detected", value: "8 of 8" },
+      { label: "Events in largest run", value: "100,000" },
+      { label: "Dead-lettered", value: "0" },
+    ],
+    note: "Classes checked in 9 seeded scenarios. Event run: synthetic, local, May 2026.",
+    technologies: ["C++20", "Python", "FastAPI", "PostgreSQL", "Redpanda"],
+    github: repo("plantrace"),
+    featured: false,
+  },
+  {
+    id: "driftgate",
+    title: "driftgate",
+    category: "API reliability",
+    tagline: "API contract drift detection",
+    description:
+      "Infers the shape of JSON payloads, versions it per route, classifies each change as safe or breaking, and notifies subscribers by webhook with dead-letter replay.",
+    metrics: [
+      { label: "Requests", value: "5,000" },
+      { label: "Concurrency", value: "200" },
+      { label: "Failed requests", value: "0" },
+    ],
+    note: "Historical local load test against an earlier revision.",
+    technologies: ["Python", "FastAPI", "PostgreSQL", "MongoDB", "Angular"],
+    github: repo("driftgate"),
+    featured: false,
   },
   {
     id: "soapflow",
-    title: "SOAPFlow",
-    tagline: "Clinical Transcript to SOAP Note Platform",
+    title: "soapflow",
+    category: "Clinical NLP",
+    tagline: "Transcript to SOAP note",
     description:
-      "Clinical documentation platform that converts transcripts into structured SOAP notes with multi-provider generation routing, PHI de-identification, evaluation tooling, vector search history, and audio transcription support.",
-    technologies: [
-      "Python",
-      "FastAPI",
-      "React",
-      "TypeScript",
-      "Qdrant",
-      "Redis",
-      "SQLAlchemy",
-      "MLflow",
-    ],
-    categories: ["Healthcare AI", "NLP", "LLM Systems"],
-    highlights: [
-      "Supports six generation backends including hosted and local providers",
-      "PII/PHI de-identification pipeline with Presidio and spaCy components",
-      "SOAP quality validation with structured warning and severity output",
-      "Vector-indexed note history and transcript-to-note workflow persistence",
-    ],
+      "Turns a doctor-patient transcript into a structured SOAP note through six generation backends, flags quality problems and scores output with ROUGE and BLEU. A research project, not a medical device.",
     metrics: [
-      { label: "Backends", value: "6 Modes" },
-      { label: "Format", value: "SOAP" },
-      { label: "Search", value: "Vector History" },
+      { label: "Generation backends", value: "6" },
+      { label: "ROUGE-L, rules → Qwen 7B", value: "0.09 → 0.18" },
+      { label: "Consultations evaluated", value: "57" },
     ],
-    links: {
-      github:
-        "https://github.com/sushildalavi/soapflow",
-    },
+    note: "Historical evaluation on mock consultations, May 2026.",
+    technologies: ["Python", "FastAPI", "React", "TypeScript", "MLX"],
+    github: repo("soapflow"),
     featured: false,
-    order: 6,
   },
   {
     id: "medledger",
-    title: "MedLedger",
-    tagline: "Secure Decentralized EHR Audit Logging",
+    title: "medledger",
+    category: "Security",
+    tagline: "Hash-chained audit log for health records",
     description:
-      "Privacy-first audit logging system for EHR access with encrypted records, hash-chained ledgers across independent nodes, and TLS-pinned inter-service communication for tamper detection and integrity verification.",
-    technologies: [
-      "Python",
-      "Flask",
-      "Cryptography",
-      "AES-GCM",
-      "HKDF",
-      "Ed25519",
-      "HMAC-SHA256",
-      "PBKDF2",
-      "Vanilla JS",
-    ],
-    categories: ["Security", "Healthcare", "Audit"],
-    highlights: [
-      "Encrypted audit records with per-patient key derivation and authenticated metadata binding",
-      "Cross-node majority verification detects tampering and chain inconsistency",
-      "Mutual service trust via pinned cert bundles and strict TLS verification",
-      "Role-based access controls for patient, doctor, audit, and admin personas",
-    ],
+      "Encrypts each record-access event and writes the same hash-chained block to three audit nodes, which sign their own copies. Includes demos that tamper with a node and verify the chain.",
     metrics: [
-      { label: "Audit Nodes", value: "3" },
-      { label: "Transport", value: "TLS Pinned" },
-      { label: "Ledger", value: "Hash-Chained" },
+      { label: "Audit nodes", value: "3" },
+      { label: "Encryption", value: "AES-256-GCM" },
+      { label: "Signatures", value: "Ed25519" },
     ],
-    links: {
-      github: "https://github.com/sushildalavi/medledger",
-    },
+    note: "Coursework prototype, not suitable for real patient data.",
+    technologies: ["Python", "Flask", "AES-GCM", "Ed25519", "TLS"],
+    github: repo("medledger"),
     featured: false,
-    order: 7,
   },
-]
+];

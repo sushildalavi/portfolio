@@ -2,9 +2,8 @@ import { MdArrowOutward } from "react-icons/md";
 import { Project, projects } from "../data/projects";
 import "./styles/Work.css";
 
-const ordered = [...projects].sort((a, b) => a.order - b.order);
-const featured = ordered.filter((project) => project.featured);
-const others = ordered.filter((project) => !project.featured);
+const featured = projects.filter((project) => project.featured);
+const others = projects.filter((project) => !project.featured);
 
 const TAG_LIMIT = 5;
 
@@ -13,12 +12,12 @@ const ProjectCard = ({ project }: { project: Project }) => {
   return (
     <a
       className="project"
-      href={project.links.github}
+      href={project.github}
       target="_blank"
       rel="noreferrer"
       data-cursor="disable"
     >
-      <span className="project-category">{project.categories[0]}</span>
+      <span className="project-category">{project.category}</span>
       <h3>{project.title}</h3>
       <h4>{project.tagline}</h4>
       <p>{project.description}</p>
@@ -30,6 +29,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
           </div>
         ))}
       </dl>
+      {project.note && <span className="project-note">{project.note}</span>}
       <ul className="project-tags">
         {project.technologies.slice(0, TAG_LIMIT).map((tech) => (
           <li key={tech}>{tech}</li>

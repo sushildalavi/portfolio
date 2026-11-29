@@ -99,6 +99,13 @@
   text-align: right;
   color: var(--accentColor);
 }
+.project-note {
+  display: block;
+  margin-top: 10px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #98979d;
+}
 .project-tags {
   display: flex;
   flex-wrap: wrap;
