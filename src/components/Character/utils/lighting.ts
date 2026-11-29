@@ -2,14 +2,12 @@ import * as THREE from "three";
 import { gsap } from "gsap";
 import { loadEnvironment } from "../../utils/environment";
 
-const setLighting = (scene: THREE.Scene) => {
-  const directionalLight = new THREE.DirectionalLight(0xff3b42, 0);
-  directionalLight.position.set(-0.47, -0.32, -1);
-  scene.add(directionalLight);
-
-  const pointLight = new THREE.PointLight(0xff1f2f, 0, 100, 3);
-  pointLight.position.set(3, 12, 4);
-  scene.add(pointLight);
+export const setLighting = (scene: THREE.Scene) => {
+  const rimLight = new THREE.DirectionalLight(0xff3b42, 0);
+  rimLight.position.set(-0.47, -0.32, -1);
+  const screenGlow = new THREE.PointLight(0xff1f2f, 0, 100, 3);
+  screenGlow.position.set(3, 12, 4);
+  scene.add(rimLight, screenGlow);
 
   loadEnvironment().then((texture) => {
     scene.environment = texture;
@@ -17,37 +15,25 @@ const setLighting = (scene: THREE.Scene) => {
     scene.environmentRotation.set(5.76, 85.85, 1);
   });
 
-  function setPointLight(screenLight: THREE.Object3D | null) {
-    const material = (screenLight as THREE.Mesh | null)?.material as
+  /** The screen's flicker lights the face once the screen is showing. */
+  const followScreen = (screen: THREE.Object3D | undefined) => {
+    const material = (screen as THREE.Mesh | undefined)?.material as
       THREE.MeshStandardMaterial | undefined;
-    if (material && material.opacity > 0.9) {
-      pointLight.intensity = material.emissiveIntensity * 20;
-    } else {
-      pointLight.intensity = 0;
-    }
-  }
-  const duration = 2;
-  const ease = "power2.inOut";
-  function turnOnLights() {
-    gsap.to(scene, {
-      environmentIntensity: 0.64,
-      duration: duration,
-      ease: ease,
-    });
-    gsap.to(directionalLight, {
-      intensity: 1,
-      duration: duration,
-      ease: ease,
-    });
+    screenGlow.intensity =
+      material && material.opacity > 0.9 ? material.emissiveIntensity * 20 : 0;
+  };
+
+  const turnOnLights = () => {
+    const fade = { duration: 2, ease: "power2.inOut" };
+    gsap.to(scene, { environmentIntensity: 0.64, ...fade });
+    gsap.to(rimLight, { intensity: 1, ...fade });
     gsap.to(".character-rim", {
       y: "55%",
       opacity: 1,
       delay: 0.2,
       duration: 2,
     });
-  }
+  };
 
-  return { setPointLight, turnOnLights };
+  return { followScreen, turnOnLights };
 };
-
-export default setLighting;

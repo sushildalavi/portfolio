@@ -6,7 +6,7 @@ async function generateAESKey(password: string): Promise<CryptoKey> {
     hashedPassword.slice(0, 32),
     { name: "AES-CBC" },
     false,
-    ["encrypt", "decrypt"]
+    ["decrypt"]
   );
 }
 

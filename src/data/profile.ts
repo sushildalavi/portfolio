@@ -2,8 +2,8 @@ export const profile = {
   name: "Sushil Dalavi",
   location: "Sunnyvale, CA",
   about: [
-    "I like building systems that stay calm when traffic gets messy.",
-    "My work usually sits where backend and AI meet: API orchestration, data pipelines, async workers, validation layers, and observability that actually helps during incidents.",
+    "I build backend services and data pipelines, mostly in Python, Go and Java.",
+    "I recently finished an MS in Computer Science at USC. Before that I worked on high-traffic services at Reliance Jio.",
   ],
   education: [
     {

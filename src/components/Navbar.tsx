@@ -1,12 +1,18 @@
 import { useEffect } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import HoverLinks from "./HoverLinks";
 import { profile } from "../data/profile";
 import { gsap } from "gsap";
 import { ScrollSmoother } from "gsap/ScrollSmoother";
 import "./styles/Navbar.css";
 
 gsap.registerPlugin(ScrollSmoother, ScrollTrigger);
+
+const sections = [
+  ["about", "ABOUT"],
+  ["experience", "EXPERIENCE"],
+  ["work", "PROJECTS"],
+  ["contact", "CONTACT"],
+];
 
 const Navbar = () => {
   useEffect(() => {
@@ -23,8 +29,9 @@ const Navbar = () => {
     });
     smoother.scrollTop(0);
 
-    const links =
-      document.querySelectorAll<HTMLAnchorElement>(".header ul a");
+    const links = document.querySelectorAll<HTMLAnchorElement>(
+      ".header a[data-href]"
+    );
     const onClick = (event: MouseEvent) => {
       if (window.innerWidth <= 1024) return;
       event.preventDefault();
@@ -40,42 +47,26 @@ const Navbar = () => {
   return (
     <>
       <div className="header">
-        <a href="/#" className="navbar-title" data-cursor="disable">
-          SD
-        </a>
-        <a
-          href={`mailto:${profile.links.email}`}
-          className="navbar-connect"
-          data-cursor="disable"
-        >
-          {profile.links.email}
+        <a href="/#" className="navbar-title">
+          <span className="name-full">{profile.name}</span>
+          <span className="name-short">SD</span>
         </a>
         <ul>
+          {sections.map(([id, label]) => (
+            <li key={id} className={`nav-${id}`}>
+              <a data-href={`#${id}`} href={`#${id}`}>
+                {label}
+              </a>
+            </li>
+          ))}
           <li>
-            <a data-href="#about" href="#about">
-              <HoverLinks text="ABOUT" />
-            </a>
-          </li>
-          <li>
-            <a data-href="#experience" href="#experience">
-              <HoverLinks text="EXPERIENCE" />
-            </a>
-          </li>
-          <li>
-            <a data-href="#work" href="#work">
-              <HoverLinks text="PROJECTS" />
-            </a>
-          </li>
-          <li>
-            <a data-href="#contact" href="#contact">
-              <HoverLinks text="CONTACT" />
+            <a href={profile.links.resume} target="_blank" rel="noreferrer">
+              RESUME
             </a>
           </li>
         </ul>
       </div>
 
-      <div className="landing-circle1"></div>
-      <div className="landing-circle2"></div>
       <div className="nav-fade"></div>
     </>
   );

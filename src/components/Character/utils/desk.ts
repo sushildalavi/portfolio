@@ -123,6 +123,15 @@ const buildMacBook = () => {
   return macbook;
 };
 
+export const findMonitorFrame = (character: THREE.Object3D) =>
+  character
+    .getObjectByName("Plane004")
+    ?.children.find(
+      (part) =>
+        ((part as THREE.Mesh).material as THREE.Material).name ===
+        "Material.027"
+    ) as THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>;
+
 /**
  * Swaps the desktop keyboard for a MacBook and moves the monitor beside it. The
  * keys are kept because the typing animation presses them.
@@ -150,15 +159,13 @@ export const setupDesk = (character: THREE.Object3D) => {
   }
 
   const macbook = buildMacBook();
+  const glow = character.getObjectByName("screenlight") as THREE.Mesh;
+  (glow.material as THREE.MeshStandardMaterial).emissive.set("#ff4d58");
+
   // The frame of the monitor, which slides into place as the page scrolls.
-  const frame = character
-    .getObjectByName("Plane004")
-    ?.children.find(
-      (part) =>
-        ((part as THREE.Mesh).material as THREE.Material).name ===
-        "Material.027"
-    );
+  const frame = findMonitorFrame(character);
   if (frame) {
+    frame.material.color.set("#1c1c20");
     const material = new THREE.MeshBasicMaterial({
       map: editorTexture(),
       transparent: true,

@@ -5,66 +5,50 @@ import "./styles/Work.css";
 const featured = projects.filter((project) => project.featured);
 const others = projects.filter((project) => !project.featured);
 
-const TAG_LIMIT = 5;
+const link = (project: Project) => ({
+  href: project.github,
+  target: "_blank",
+  rel: "noreferrer",
+});
 
-const ProjectCard = ({ project }: { project: Project }) => {
-  const hidden = project.technologies.length - TAG_LIMIT;
-  return (
-    <a
-      className="project"
-      href={project.github}
-      target="_blank"
-      rel="noreferrer"
-      data-cursor="disable"
-    >
-      <span className="project-category">{project.category}</span>
-      <h3>{project.title}</h3>
-      <h4>{project.tagline}</h4>
-      <p>{project.description}</p>
-      <dl className="project-metrics">
-        {project.metrics.map((metric) => (
-          <div key={metric.label}>
-            <dt>{metric.label}</dt>
-            <dd>{metric.value}</dd>
-          </div>
-        ))}
-      </dl>
-      {project.note && <span className="project-note">{project.note}</span>}
-      <ul className="project-tags">
-        {project.technologies.slice(0, TAG_LIMIT).map((tech) => (
-          <li key={tech}>{tech}</li>
-        ))}
-        {hidden > 0 && <li>+{hidden}</li>}
-      </ul>
-      <span className="project-link">
-        View on GitHub <MdArrowOutward />
-      </span>
-    </a>
-  );
-};
-
-const Work = () => {
-  return (
-    <div className="work-section" id="work">
-      <div className="work-container section-container">
-        <h2>
-          My <span>Projects</span>
-        </h2>
-        <h3 className="work-group">Featured</h3>
-        <div className="projects projects-featured">
-          {featured.map((project) => (
-            <ProjectCard project={project} key={project.id} />
-          ))}
-        </div>
-        <h3 className="work-group">More projects</h3>
-        <div className="projects projects-more">
-          {others.map((project) => (
-            <ProjectCard project={project} key={project.id} />
-          ))}
-        </div>
-      </div>
+const Work = () => (
+  <section className="page-section" id="work">
+    <h2>Projects</h2>
+    <p className="muted work-note">
+      Numbers are rounded, from tests on my own laptop. Each project links to
+      its code and method.
+    </p>
+    <div className="project-cards">
+      {featured.map((project) => (
+        <a className="project-card" {...link(project)} key={project.title}>
+          <h3>
+            {project.title} <MdArrowOutward />
+          </h3>
+          <p>{project.summary}</p>
+          <strong>{project.result.value}</strong>
+          <span className="muted">{project.result.label}</span>
+          <small>{project.technologies.join(" · ")}</small>
+        </a>
+      ))}
     </div>
-  );
-};
+    {others.map((project) => (
+      <a className="row" {...link(project)} key={project.title}>
+        <div>
+          <h3>
+            {project.title} <MdArrowOutward />
+          </h3>
+          <p className="muted">{project.technologies.join(" · ")}</p>
+        </div>
+        <div>
+          <p>{project.summary}</p>
+          <p className="muted">
+            <span className="accent">{project.result.value}</span>{" "}
+            {project.result.label}
+          </p>
+        </div>
+      </a>
+    ))}
+  </section>
+);
 
 export default Work;
