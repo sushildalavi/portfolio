@@ -20,11 +20,9 @@ export const profile = {
     },
   ],
   links: {
-    email: "sdalavi@usc.edu",
-    email2: "sushildalavi@gmail.com",
+    email: "sushildalavi@gmail.com",
     github: "https://github.com/sushildalavi",
     linkedin: "https://linkedin.com/in/sushildalavi",
-    spotify: "https://open.spotify.com/user/0q7aeehtv582g9ua2qwl2k62g",
     resume: "/resume.pdf",
   },
 };

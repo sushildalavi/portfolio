@@ -65,3 +65,19 @@
     font-size: 18px;
   }
 }
+/* Solid behind the menu, so scrolled text never shows through it. */
+.nav-fade {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 12;
+  width: 100%;
+  height: 80px;
+  background: linear-gradient(var(--backgroundColor) 75%, transparent);
+  pointer-events: none;
+}
+@media only screen and (min-width: 1200px) {
+  .nav-fade {
+    height: 120px;
+  }
+}

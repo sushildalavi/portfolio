@@ -3,7 +3,6 @@ import { profile } from "../data/profile";
 const links = [
   { label: "GitHub", href: profile.links.github },
   { label: "LinkedIn", href: profile.links.linkedin },
-  { label: "Spotify", href: profile.links.spotify },
   { label: "Resume", href: profile.links.resume },
 ];
 
@@ -13,11 +12,7 @@ const Contact = () => (
     <div className="row">
       <p className="muted">Email</p>
       <p className="inline-links">
-        {[profile.links.email, profile.links.email2].map((email) => (
-          <a href={`mailto:${email}`} key={email}>
-            {email}
-          </a>
-        ))}
+        <a href={`mailto:${profile.links.email}`}>{profile.links.email}</a>
       </p>
     </div>
     <div className="row">

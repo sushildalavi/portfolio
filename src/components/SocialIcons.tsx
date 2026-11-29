@@ -1,4 +1,4 @@
-import { FaEnvelope, FaGithub, FaLinkedinIn, FaSpotify } from "react-icons/fa6";
+import { FaEnvelope, FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import { profile } from "../data/profile";
 import "./styles/SocialIcons.css";
 
@@ -6,7 +6,6 @@ const icons = [
   { label: "GitHub", href: profile.links.github, Icon: FaGithub },
   { label: "LinkedIn", href: profile.links.linkedin, Icon: FaLinkedinIn },
   { label: "Email", href: `mailto:${profile.links.email}`, Icon: FaEnvelope },
-  { label: "Spotify", href: profile.links.spotify, Icon: FaSpotify },
 ];
 
 const SocialIcons = () => (

@@ -5,10 +5,10 @@
 export interface Project {
   title: string;
   summary: string;
-  result: { value: string; label: string };
+  result?: { value: string; label: string };
   technologies: string[];
   github: string;
-  featured: boolean;
+  group: "featured" | "more" | "student";
 }
 
 const repo = (name: string) => `https://github.com/sushildalavi/${name}`;
@@ -24,7 +24,7 @@ export const projects: Project[] = [
     },
     technologies: ["C++20", "OpenSSL", "Docker"],
     github: repo("aegisfs"),
-    featured: true,
+    group: "featured",
   },
   {
     title: "syncspace",
@@ -33,7 +33,7 @@ export const projects: Project[] = [
     result: { value: "~300", label: "live connections, ~20 ms typical reply" },
     technologies: ["TypeScript", "NestJS", "PostgreSQL", "Redis"],
     github: repo("syncspace"),
-    featured: true,
+    group: "featured",
   },
   {
     title: "nanoserve",
@@ -41,7 +41,7 @@ export const projects: Project[] = [
     result: { value: "~80%", label: "of model steps batched, up from none" },
     technologies: ["Python", "PyTorch", "FastAPI"],
     github: repo("nanoserve"),
-    featured: true,
+    group: "featured",
   },
   {
     title: "sourcery",
@@ -53,7 +53,7 @@ export const projects: Project[] = [
     },
     technologies: ["Python", "FastAPI", "pgvector", "React"],
     github: repo("sourcery"),
-    featured: true,
+    group: "featured",
   },
   {
     title: "Converge",
@@ -65,7 +65,7 @@ export const projects: Project[] = [
     },
     technologies: ["Go", "Python", "Redis Streams", "PostgreSQL"],
     github: repo("converge"),
-    featured: false,
+    group: "more",
   },
   {
     title: "driftgate",
@@ -73,7 +73,7 @@ export const projects: Project[] = [
     result: { value: "32K", label: "requests from 200 users, no failures" },
     technologies: ["Python", "FastAPI", "PostgreSQL", "MongoDB"],
     github: repo("driftgate"),
-    featured: false,
+    group: "more",
   },
   {
     title: "Sidequest",
@@ -81,7 +81,7 @@ export const projects: Project[] = [
     result: { value: "~2× faster", label: "nearby search across 100K places" },
     technologies: ["Java", "Spring Boot", "Angular", "PostGIS"],
     github: repo("sidequest"),
-    featured: false,
+    group: "more",
   },
   {
     title: "plantrace",
@@ -89,7 +89,7 @@ export const projects: Project[] = [
     result: { value: "8 of 8", label: "kinds of slowdown caught in tests" },
     technologies: ["C++20", "Python", "PostgreSQL"],
     github: repo("plantrace"),
-    featured: false,
+    group: "more",
   },
   {
     title: "soapflow",
@@ -101,7 +101,60 @@ export const projects: Project[] = [
     },
     technologies: ["Python", "FastAPI", "React", "MLX"],
     github: repo("soapflow"),
-    featured: false,
+    group: "more",
+  },
+  {
+    title: "retina",
+    summary:
+      "Finds images from a text description or a similar picture, on your own computer.",
+    result: {
+      value: "~64%",
+      label: "of searches find the right image in the top 10, across 8K images",
+    },
+    technologies: ["Python", "CLIP", "FAISS", "React"],
+    github: repo("retina"),
+    group: "more",
+  },
+  {
+    title: "veritas",
+    summary:
+      "Checks a claim against evidence and says whether it is supported.",
+    result: {
+      value: "~0.72",
+      label: "F1 when given the right evidence, ~0.39 when it finds its own",
+    },
+    technologies: ["Python", "FastAPI", "React", "DeBERTa"],
+    github: repo("veritas"),
+    group: "more",
+  },
+  {
+    title: "murmur",
+    summary:
+      "A voice memo app for iPhone, Mac and Watch that transcribes and searches on the device.",
+    result: { value: "~7 ms", label: "typical search across 2K test memos" },
+    technologies: ["Swift", "SwiftUI", "SQLite", "Go"],
+    github: repo("murmur"),
+    group: "more",
+  },
+  {
+    title: "localmindkit",
+    summary:
+      "Searches the text in your screenshots and PDFs without sending anything online.",
+    result: {
+      value: "~1 ms",
+      label: "typical search across 2K test documents",
+    },
+    technologies: ["Swift", "SwiftUI", "SQLite"],
+    github: repo("localmindkit"),
+    group: "more",
+  },
+  {
+    title: "jobsense",
+    summary:
+      "Tracks a job search: listings, match scores, applications and interview emails. Still in progress.",
+    technologies: ["Python", "FastAPI", "Celery", "Next.js"],
+    github: repo("jobsense"),
+    group: "more",
   },
   {
     title: "medledger",
@@ -110,6 +163,38 @@ export const projects: Project[] = [
     result: { value: "3", label: "nodes keeping signed copies" },
     technologies: ["Python", "Flask", "AES-GCM"],
     github: repo("medledger"),
-    featured: false,
+    group: "student",
+  },
+  {
+    title: "emosentry",
+    summary: "Spots hateful tweets, reading emoji as words.",
+    result: { value: "~92%", label: "accuracy on ~13K test tweets" },
+    technologies: ["Python", "TensorFlow"],
+    github: repo("emosentry"),
+    group: "student",
+  },
+  {
+    title: "heartrisk",
+    summary:
+      "Compares three models that predict heart disease from public patient data.",
+    result: { value: "~0.88", label: "best AUC, on a 60-patient test set" },
+    technologies: ["R", "XGBoost"],
+    github: repo("heartrisk"),
+    group: "student",
+  },
+  {
+    title: "vaxitrace",
+    summary:
+      "A web app for registering for COVID-19 vaccination in three cities.",
+    technologies: ["PHP", "MySQL"],
+    github: repo("vaxitrace"),
+    group: "student",
+  },
+  {
+    title: "stockwise",
+    summary: "A console program that records share trades and charts prices.",
+    technologies: ["C++"],
+    github: repo("stockwise"),
+    group: "student",
   },
 ];
