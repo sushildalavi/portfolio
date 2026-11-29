@@ -103,6 +103,23 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    id: "sidequest",
+    title: "Sidequest",
+    category: "Full stack",
+    tagline: "Map-first local discovery and trip planning",
+    description:
+      "Browse places on a live map, save favourites and turn them into plans. A Spring Boot API with PostGIS spatial queries behind an Angular and Leaflet front end.",
+    metrics: [
+      { label: "Radius query, 100K rows", value: "298 → 133 ms" },
+      { label: "Radius search, HTTP p95", value: "7.09 → 2.21 s" },
+      { label: "Recommendations, 400 users", value: "0% errors" },
+    ],
+    note: "Local runs on one Apple M3. The first two compare before and after a spatial index.",
+    technologies: ["Java", "Spring Boot", "Angular", "PostGIS", "Leaflet"],
+    github: repo("sidequest"),
+    featured: false,
+  },
+  {
     id: "converge",
     title: "Converge",
     category: "Workflows",
