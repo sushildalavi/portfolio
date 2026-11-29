@@ -21,6 +21,47 @@ const repo = (name: string) => `https://github.com/sushildalavi/${name}`;
 /** Listed in the order they appear on the page. */
 export const projects: Project[] = [
   {
+    id: "aegisfs",
+    title: "aegisfs",
+    category: "Distributed storage",
+    tagline: "Replicated file system in C++20",
+    description:
+      "Keeps three copies of each file on three nodes and lets any node coordinate any request, with no leader or metadata server. Built on consistent hashing, SWIM-style gossip, crash-safe immutable segments and background repair.",
+    metrics: [
+      { label: "100 MiB create, median", value: "496 → 254 ms" },
+      { label: "100 MiB create, p95", value: "1,254 → 294 ms" },
+      { label: "Copies of each file", value: "3" },
+    ],
+    note: "Historical loopback benchmark: five local nodes on one Apple M3, 40 samples per build.",
+    technologies: ["C++20", "CMake", "OpenSSL", "Docker", "Python"],
+    github: repo("aegisfs"),
+    featured: true,
+  },
+  {
+    id: "syncspace",
+    title: "syncspace",
+    category: "Real-time collaboration",
+    tagline: "Collaborative editor that survives dropped connections",
+    description:
+      "Several people edit one document at once and keep typing offline. Yjs merges edits, PostgreSQL is the source of truth, a Redis stream links API instances, and roles are checked on every update.",
+    metrics: [
+      { label: "WebSocket clients", value: "280" },
+      { label: "Median acknowledgement", value: "17.5 ms" },
+      { label: "Updates acknowledged", value: "12,000 / 12,000" },
+    ],
+    note: "Historical load test on one Apple M3 laptop, median of three runs, no diverged clients.",
+    technologies: [
+      "TypeScript",
+      "Next.js",
+      "NestJS",
+      "Yjs",
+      "PostgreSQL",
+      "Redis Streams",
+    ],
+    github: repo("syncspace"),
+    featured: true,
+  },
+  {
     id: "nanoserve",
     title: "nanoserve",
     category: "LLM serving",
