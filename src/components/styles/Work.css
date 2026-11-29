@@ -28,10 +28,10 @@
   gap: 20px;
 }
 .projects-featured {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .projects-more {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .project {
   display: flex;
@@ -132,7 +132,7 @@
   color: var(--accentColor);
 }
 @media only screen and (max-width: 1100px) {
-  .projects-featured {
+  .projects-more {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
