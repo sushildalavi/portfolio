@@ -43,7 +43,7 @@
   transition: border-color 0.2s, transform 0.2s;
 }
 .projects-featured .project {
-  background: linear-gradient(160deg, #5eead417, #ffffff08 55%);
+  background: linear-gradient(160deg, #ff3b4717, #ffffff08 55%);
 }
 .project:hover,
 .project:focus-visible {

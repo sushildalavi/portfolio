@@ -46,14 +46,14 @@ export function setCharTimeline(
         child.material.opacity = 0;
         if (child.material.name === "Material.027") {
           monitor = child;
-          child.material.color.set("#FFFFFF");
+          child.material.color.set("#1c1c20");
         }
       });
     }
     if (object.name === "screenlight") {
       object.material.transparent = true;
       object.material.opacity = 0;
-      object.material.emissive.set("#B0F5EA");
+      object.material.emissive.set("#FF4D58");
       gsap.timeline({ repeat: -1, repeatRefresh: true }).to(object.material, {
         emissiveIntensity: () => intensity * 8,
         duration: () => Math.random() * 0.6,
@@ -63,6 +63,8 @@ export function setCharTimeline(
     }
   });
   const neckBone = character?.getObjectByName("spine005");
+  const lid = character?.getObjectByName("macbookLid");
+  const lidMaterials: THREE.Material[] = lid?.userData.materials ?? [];
   if (window.innerWidth > 1024) {
     if (character) {
       tl1
@@ -90,6 +92,18 @@ export function setCharTimeline(
         .to(character.rotation, { y: 0.92, x: 0.12, delay: 3, duration: 3 }, 0)
         .to(neckBone!.rotation, { x: 0.6, delay: 2, duration: 3 }, 0)
         .to(monitor!.material, { opacity: 1, duration: 0.8, delay: 3.2 }, 0)
+        .to(
+          lidMaterials,
+          {
+            opacity: 1,
+            duration: 0.8,
+            delay: 3.2,
+            onUpdate: () => {
+              if (lid) lid.visible = lidMaterials[0].opacity > 0.01;
+            },
+          },
+          0
+        )
         .to(screenLight!.material, { opacity: 1, duration: 0.8, delay: 4.5 }, 0)
         .fromTo(
           ".what-box-in",
@@ -176,19 +190,11 @@ export function setAllTimeline() {
       0
     );
 
-  if (window.innerWidth > 1024) {
-    careerTimeline.fromTo(
-      ".career-section",
-      { y: 0 },
-      { y: "20%", duration: 0.5, delay: 0.2 },
-      0
-    );
-  } else {
-    careerTimeline.fromTo(
-      ".career-section",
-      { y: 0 },
-      { y: 0, duration: 0.5, delay: 0.2 },
-      0
-    );
-  }
+  // The empty move on small screens keeps the timeline the same length.
+  careerTimeline.fromTo(
+    ".career-section",
+    { y: 0 },
+    { y: window.innerWidth > 1024 ? "20%" : 0, duration: 0.5, delay: 0.2 },
+    0
+  );
 }

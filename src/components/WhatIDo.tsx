@@ -2,6 +2,54 @@ import { useEffect, useRef } from "react";
 import "./styles/WhatIDo.css";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+const cards = [
+  {
+    title: "BACKEND",
+    subtitle: "Systems that hold up under traffic",
+    text: "APIs, async workers and data stores built for low latency, safe replay and clear observability.",
+    tags: [
+      "C++",
+      "Go",
+      "Java",
+      "Kotlin",
+      "Python",
+      "FastAPI",
+      "Spring Boot",
+      "PostgreSQL",
+      "Redis",
+      "Kafka",
+    ],
+  },
+  {
+    title: "AI & DATA",
+    subtitle: "Pipelines and AI infrastructure",
+    text: "Validated datasets from noisy multilingual input, with schema checks, model fallback and cited retrieval.",
+    tags: [
+      "AWS",
+      "S3",
+      "Glue",
+      "pgvector",
+      "Pydantic",
+      "Docker",
+      "Prometheus",
+      "Grafana",
+    ],
+  },
+];
+
+/** A dashed divider across the card, at the given height. */
+const Divider = ({ y }: { y: string }) => (
+  <line
+    x1="0"
+    y1={y}
+    x2="100%"
+    y2={y}
+    stroke="white"
+    strokeWidth="2"
+    strokeDasharray="6,6"
+  />
+);
+
 const WhatIDo = () => {
   const containerRef = useRef<(HTMLDivElement | null)[]>([]);
   const setRef = (el: HTMLDivElement | null, index: number) => {
@@ -53,94 +101,35 @@ const WhatIDo = () => {
               />
             </svg>
           </div>
-          <div
-            className="what-content what-noTouch"
-            ref={(el) => setRef(el, 0)}
-          >
-            <div className="what-border1">
-              <svg height="100%">
-                <line
-                  x1="0"
-                  y1="0"
-                  x2="100%"
-                  y2="0"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeDasharray="6,6"
-                />
-                <line
-                  x1="0"
-                  y1="100%"
-                  x2="100%"
-                  y2="100%"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeDasharray="6,6"
-                />
-              </svg>
-            </div>
-            <div className="what-corner"></div>
-
-            <div className="what-content-in">
-              <h3>BACKEND</h3>
-              <span className="what-sub">Systems that hold up under traffic</span>
-              <p>
-                APIs, async workers and data stores built for low latency, safe replay and clear observability.
-              </p>
-              <span className="what-label">Skillset & tools</span>
-              <div className="what-content-flex">
-                <div className="what-tags">C++</div>
-                <div className="what-tags">Go</div>
-                <div className="what-tags">Java</div>
-                <div className="what-tags">Kotlin</div>
-                <div className="what-tags">Python</div>
-                <div className="what-tags">FastAPI</div>
-                <div className="what-tags">Spring Boot</div>
-                <div className="what-tags">PostgreSQL</div>
-                <div className="what-tags">Redis</div>
-                <div className="what-tags">Kafka</div>
+          {cards.map((card, index) => (
+            <div
+              className="what-content what-noTouch"
+              key={card.title}
+              ref={(el) => setRef(el, index)}
+            >
+              <div className="what-border1">
+                <svg height="100%">
+                  {index === 0 && <Divider y="0" />}
+                  <Divider y="100%" />
+                </svg>
               </div>
-              <div className="what-arrow"></div>
-            </div>
-          </div>
-          <div
-            className="what-content what-noTouch"
-            ref={(el) => setRef(el, 1)}
-          >
-            <div className="what-border1">
-              <svg height="100%">
-                <line
-                  x1="0"
-                  y1="100%"
-                  x2="100%"
-                  y2="100%"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeDasharray="6,6"
-                />
-              </svg>
-            </div>
-            <div className="what-corner"></div>
-            <div className="what-content-in">
-              <h3>AI &amp; DATA</h3>
-              <span className="what-sub">Pipelines and AI infrastructure</span>
-              <p>
-                Validated datasets from noisy multilingual input, with schema checks, model fallback and cited retrieval.
-              </p>
-              <span className="what-label">Skillset & tools</span>
-              <div className="what-content-flex">
-                <div className="what-tags">AWS</div>
-                <div className="what-tags">S3</div>
-                <div className="what-tags">Glue</div>
-                <div className="what-tags">pgvector</div>
-                <div className="what-tags">Pydantic</div>
-                <div className="what-tags">Docker</div>
-                <div className="what-tags">Prometheus</div>
-                <div className="what-tags">Grafana</div>
+              <div className="what-corner"></div>
+              <div className="what-content-in">
+                <h3>{card.title}</h3>
+                <span className="what-sub">{card.subtitle}</span>
+                <p>{card.text}</p>
+                <span className="what-label">Skillset &amp; tools</span>
+                <div className="what-content-flex">
+                  {card.tags.map((tag) => (
+                    <div className="what-tags" key={tag}>
+                      {tag}
+                    </div>
+                  ))}
+                </div>
+                <div className="what-arrow"></div>
               </div>
-              <div className="what-arrow"></div>
             </div>
-          </div>
+          ))}
         </div>
       </div>
     </div>

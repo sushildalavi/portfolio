@@ -23,7 +23,6 @@
 }
 .social-icons a:hover {
   color: var(--backgroundColor);
-  /* transform: scale(1.2); */
 }
 .social-icons span {
   width: 50px;
@@ -65,13 +64,6 @@
 .resume-button:hover {
   color: #fff;
 }
-div.resume-button span {
-  color: #fff;
-  font-size: 17px;
-  margin-top: -1px;
-  display: flex;
-  align-items: center;
-}
 @media only screen and (min-width: 900px) {
   .social-icons {
     display: flex;
@@ -86,9 +78,5 @@ div.resume-button span {
     transform: none;
     font-size: 20px;
     line-height: 20px;
-  }
-  div.resume-button span {
-    font-size: 23px;
-    margin-top: -1.5px;
   }
 }

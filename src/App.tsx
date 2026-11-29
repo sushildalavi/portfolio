@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import MainContainer from "./components/MainContainer";
 import "./App.css";
 
-const CharacterModel = lazy(() => import("./components/Character"));
+const CharacterModel = lazy(() => import("./components/Character/Scene"));
 
 /** Lets the text paint before the 3D code and model start downloading. */
 const DeferredCharacter = () => {

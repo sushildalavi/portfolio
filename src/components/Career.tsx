@@ -24,9 +24,7 @@ const Career = () => {
                   {job.period.match(/\d{4}/)?.[0]}
                 </span>
               </div>
-              <p>
-                {job.description} {job.achievements[0]}.
-              </p>
+              <p>{job.summary}</p>
             </div>
           ))}
         </div>

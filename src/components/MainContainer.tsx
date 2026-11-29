@@ -10,7 +10,7 @@ import Publications from "./Publications";
 import SocialIcons from "./SocialIcons";
 import WhatIDo from "./WhatIDo";
 import Work from "./Work";
-import TechStackLoader from "./TechStackLoader";
+import TechStack from "./TechStack";
 import setSplitText from "./utils/splitText";
 import { initialFX } from "./utils/initialFX";
 
@@ -68,9 +68,7 @@ const MainContainer = ({ children }: PropsWithChildren) => {
   }, [isDesktopView]);
 
   return (
-    <div
-      className={`container-main ${introReady ? "" : "intro-pending"}`}
-    >
+    <div className={`container-main ${introReady ? "" : "intro-pending"}`}>
       <Cursor />
       <Navbar />
       <SocialIcons />
@@ -84,7 +82,7 @@ const MainContainer = ({ children }: PropsWithChildren) => {
             <Career />
             <Work />
             <Publications />
-            {isDesktopView && <TechStackLoader />}
+            <TechStack />
             <Contact />
           </div>
         </div>

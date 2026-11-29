@@ -13,5 +13,5 @@
 # env files
 .env*
 
-# vercel
-.vercel
+# local editor and assistant settings
+.claude/

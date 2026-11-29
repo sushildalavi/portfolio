@@ -8,7 +8,7 @@ export default defineConfig({
       output: {
         // Libraries change rarely, so separate files stay cached across updates.
         manualChunks(id) {
-          // Exact names only: the 3D scenes' React helpers should stay lazy.
+          // Exact names only, so other packages with "react" in them are left out.
           if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) {
             return "react";
           }
