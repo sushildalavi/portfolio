@@ -1,70 +1,60 @@
-import { lazy, Suspense, useEffect, useState } from "react";
-import About from "./components/About";
-import Career from "./components/Career";
-import Contact from "./components/Contact";
-import Landing from "./components/Landing";
-import Navbar from "./components/Navbar";
-import Publications from "./components/Publications";
-import SocialIcons from "./components/SocialIcons";
-import TechStack from "./components/TechStack";
-import WhatIDo from "./components/WhatIDo";
+import { useEffect } from "react";
+import Header from "./components/Header";
+import Hero from "./components/Hero";
+import ProjectPage from "./components/ProjectPage";
+import { About, Contact, Experience } from "./components/Sections";
 import Work from "./components/Work";
-import "./components/styles/Section.css";
+import { findStudiedProject } from "./data/projects";
+import { useRole } from "./useRole";
 
-const Scene = lazy(() => import("./components/Character/Scene"));
+/** Matches /projects/<slug> with or without the trailing slash. */
+const projectSlug = () =>
+  window.location.pathname.match(/^\/projects\/([^/]+)\/?$/)?.[1];
 
-/** Lets the text paint before the 3D code and model start downloading. */
-const DeferredCharacter = () => {
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    let timer = 0;
-    const frame = requestAnimationFrame(() => {
-      timer = window.setTimeout(() => setReady(true));
-    });
-    return () => {
-      cancelAnimationFrame(frame);
-      window.clearTimeout(timer);
-    };
-  }, []);
-
-  return ready ? (
-    <Suspense>
-      <Scene />
-    </Suspense>
-  ) : null;
-};
-
-const isWide = () => window.innerWidth > 1024;
+const NotFound = () => (
+  <section className="container" style={{ paddingBlock: "var(--section)" }}>
+    <p className="eyebrow">404</p>
+    <h1 className="section-title">That page doesn't exist.</h1>
+    <p className="muted" style={{ marginTop: 16 }}>
+      <a className="link" href="/">
+        Back to the home page
+      </a>
+    </p>
+  </section>
+);
 
 const App = () => {
-  // Wide screens pin the character over the page; narrow ones keep it in the hero.
-  const [wide, setWide] = useState(isWide);
+  const [role, setRole] = useRole();
+  const slug = projectSlug();
+  const project = slug ? findStudiedProject(slug) : undefined;
+  const isHome = window.location.pathname === "/";
 
   useEffect(() => {
-    const onResize = () => setWide(isWide());
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, []);
+    if (project) document.title = `${project.title} — Sushil Dalavi`;
+  }, [project]);
 
   return (
-    <main>
-      <Navbar />
-      <SocialIcons />
-      {wide && <DeferredCharacter />}
-      <div id="smooth-wrapper">
-        <div id="smooth-content">
-          <Landing>{!wide && <DeferredCharacter />}</Landing>
-          <About />
-          <WhatIDo />
-          <Career />
-          <Work />
-          <Publications />
-          <TechStack />
-          <Contact />
-        </div>
-      </div>
-    </main>
+    <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <Header role={role} onRoleChange={setRole} />
+      <main id="main">
+        {project ? (
+          <ProjectPage project={project} />
+        ) : isHome ? (
+          <>
+            <Hero role={role} />
+            <Work role={role} />
+            <Experience role={role} />
+            <About role={role} />
+          </>
+        ) : (
+          <NotFound />
+        )}
+      </main>
+      <Contact role={role} />
+    </>
   );
 };
 

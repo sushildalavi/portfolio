@@ -1,0 +1,141 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 10px 10px 0;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 54px;
+  max-width: calc(var(--max) + 48px);
+  padding-inline: 18px 8px;
+  border-radius: 999px;
+  background: var(--glass-strong);
+}
+
+.header-name {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.name-full {
+  display: none;
+}
+
+.header-nav {
+  display: none;
+  gap: 28px;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+.header-nav a {
+  transition: color 0.2s;
+}
+.header-nav a:hover {
+  color: var(--text);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+/* Picks which resume and profile the page shows. */
+.role-switch {
+  display: flex;
+  padding: 3px;
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  border-radius: 999px;
+}
+.role-switch button {
+  height: 30px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.role-switch button:hover {
+  color: var(--text);
+}
+.role-switch button[aria-pressed="true"] {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  background: var(--text);
+  color: var(--bg);
+}
+
+.header-resume {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Phones: tighter spacing so the switch and resume button fit beside the initials. */
+@media (max-width: 559px) {
+  .header {
+    padding-inline: 8px;
+  }
+  .header-inner {
+    gap: 12px;
+    padding-inline: 12px 6px;
+  }
+  .header-actions {
+    gap: 6px;
+  }
+  .role-switch button {
+    padding: 0 8px;
+  }
+  .header-resume {
+    padding: 0 12px;
+  }
+}
+@media (max-width: 389px) {
+  .role-switch button {
+    padding: 0 7px;
+    font-size: 12px;
+  }
+  .header-resume {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+  .header-resume .arrow {
+    display: none;
+  }
+}
+
+@media (min-width: 560px) {
+  .name-full {
+    display: inline;
+  }
+  .name-short {
+    display: none;
+  }
+}
+
+@media (min-width: 960px) {
+  .header-nav {
+    display: flex;
+  }
+}

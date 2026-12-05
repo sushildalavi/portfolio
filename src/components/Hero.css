@@ -1,0 +1,29 @@
+.hero {
+  padding-block: clamp(64px, 12vh, 128px) clamp(56px, 10vh, 112px);
+}
+
+.hero-title {
+  font-size: clamp(44px, 7vw, 84px);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.hero-intro {
+  max-width: 46ch;
+  margin-top: 24px;
+  font-size: clamp(20px, 2.2vw, 26px);
+  line-height: 1.4;
+}
+
+.hero-facts {
+  max-width: 60ch;
+  margin-top: 16px;
+  font-size: 16px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+}

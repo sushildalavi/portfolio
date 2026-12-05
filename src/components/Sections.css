@@ -1,0 +1,163 @@
+/* ---------- Experience ---------- */
+
+.job {
+  padding-block: 28px;
+  border-bottom: 1px solid var(--line);
+}
+.job:first-child {
+  padding-top: 0;
+}
+.job:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.job-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+}
+.job-head h3 {
+  font-size: 21px;
+}
+.job-company {
+  margin-top: 4px;
+  color: var(--accent);
+  font-weight: 500;
+}
+.job-points {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+.job-points li {
+  position: relative;
+  padding-left: 20px;
+  color: var(--muted);
+}
+.job-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.75em;
+  width: 8px;
+  height: 1px;
+  background: var(--faint);
+}
+
+/* ---------- About ---------- */
+
+.about-lead {
+  font-size: clamp(19px, 2vw, 22px);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+.about-lead + .about-lead {
+  margin-top: 16px;
+}
+
+.sub-title {
+  margin-top: 56px;
+  margin-bottom: 16px;
+  font-weight: 400;
+}
+
+.facts {
+  display: grid;
+  gap: 16px;
+  margin-top: 40px;
+}
+.fact {
+  display: grid;
+  gap: 2px;
+}
+.fact dd {
+  display: grid;
+}
+@media (min-width: 640px) {
+  .fact {
+    grid-template-columns: 170px 1fr;
+    gap: 24px;
+  }
+}
+
+.skills {
+  display: grid;
+  gap: 14px;
+}
+.skill-group {
+  display: grid;
+  gap: 8px;
+}
+.skill-group dt {
+  font-size: 15px;
+}
+.skill-group dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+@media (min-width: 640px) {
+  .skill-group {
+    grid-template-columns: 170px 1fr;
+    gap: 24px;
+    align-items: baseline;
+  }
+}
+.chip {
+  padding: 3px 10px;
+  border: 1px solid var(--glass-edge);
+  background: var(--glass);
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+.pubs a {
+  display: grid;
+  gap: 4px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.pubs li:first-child a {
+  border-top: 1px solid var(--line);
+}
+.pubs a:hover .pub-title {
+  color: var(--accent);
+}
+.pub-title {
+  transition: color 0.2s;
+}
+
+/* ---------- Contact ---------- */
+
+.contact-title {
+  margin-top: 16px;
+  font-size: clamp(30px, 5vw, 60px);
+  letter-spacing: -0.035em;
+}
+.contact-email {
+  color: var(--accent);
+  overflow-wrap: anywhere;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+  transition: background-size 0.3s ease;
+}
+.contact-email:hover {
+  background-size: 100% 2px;
+}
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 40px;
+}
+.footer-note {
+  margin-top: 96px;
+  font-size: 12.5px;
+}
+
+.timeline,
+.about-body {
+  padding: clamp(22px, 3.4vw, 36px);
+  border-radius: var(--radius);
+}
